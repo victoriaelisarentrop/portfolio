@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Victoria Rentrop · Technical Portfolio</title>
-<meta name="description" content="Technical portfolio of Victoria Rentrop — public health researcher and engineer building prediction models and clinical software." />
+<meta name="description" content="Technical portfolio of Victoria Rentrop - public health researcher and engineer building prediction models and clinical software." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -34,8 +34,8 @@
     <h1>Victoria Rentrop</h1>
     <p class="lede">
       Public health researcher and engineer. I translate health-system insight into
-      working software &mdash; prediction models for outbreak surveillance,
-      AI-assisted clinical tools, and the data pipelines that make both possible.
+      working software: prediction models for outbreak surveillance,
+      AI-assisted clinical tools, and the data pipelines behind both.
     </p>
     <div class="hero-meta">
       <span><strong>Columbia University</strong> · Apex Fellow (GiZ)</span>
@@ -57,19 +57,16 @@
     <div class="col-body">
       <h2>I build the technical layer that makes public-health decisions defensible.</h2>
       <p>
-        My work sits between three communities that rarely speak the same language:
-        clinicians who hold the domain truth, data scientists who can model it, and
-        ministries or operators who have to act on it. I write the code, ship the
-        models, and translate the results back into language the decision-maker can
-        own.
+        I work at the seam between clinicians, data scientists, and the ministries
+        or operators who have to act on the output. I write the code, ship the
+        models, and turn results into decisions a non-technical owner can defend.
       </p>
       <p>
-        The two projects below are deliberately different. One is a satellite-driven
-        outbreak forecasting system delivered to the Cameroonian Ministry of Health.
-        The other is a production-grade clinical communication app built in
-        partnership with a German primary-care chain. Together they show the same
-        loop applied at two scales: <em>messy real-world signal &rarr; engineered
-        feature &rarr; model or product &rarr; decision in a clinician's hand.</em>
+        Two projects, one loop: <em>raw signal &rarr; engineered feature &rarr;
+        model or product &rarr; decision in a clinician's hand.</em> The first is
+        a satellite-driven cholera forecasting system delivered to the Cameroonian
+        Ministry of Health. The second is a production-grade clinical communication
+        app built with a German primary-care chain.
       </p>
       <ul class="bullets">
         <li><strong>Modelling.</strong> Supervised classification, time-series feature engineering, geospatial pipelines, evaluation under class imbalance.</li>
@@ -91,11 +88,12 @@
       <p class="project-org">GiZ &middot; Cameroonian Ministry of Health</p>
       <h2>A satellite-driven cholera outbreak forecasting system for Cameroon.</h2>
       <p class="project-summary">
-        A regional, monthly-resolution cholera outbreak prediction model covering
-        all ten regions of Cameroon. Trained on a custom geospatial feature set
-        assembled from satellite imagery, OpenStreetMap, WASH access surveys, and
-        ministry case data. Delivered with a re-runnable Python pipeline so the
-        ministry can score the next month at any time.
+        A monthly-resolution cholera outbreak prediction model covering all ten
+        regions of Cameroon. Trained on a custom geospatial feature set fused from
+        satellite imagery, OpenStreetMap, WASH access surveys, and ministry case
+        data, and shipped as a re-runnable Python pipeline the ministry can
+        re-score on any cadence. Built on the ground during three months of field
+        work in Cameroon.
       </p>
 
       <div class="stat-row">
@@ -119,21 +117,22 @@
 
       <h3>The problem</h3>
       <p>
-        Cholera outbreaks in Cameroon are heavily seasonal and heavily geographic.
-        The Ministry of Health has weekly case counts and broad WASH (water /
-        sanitation / hygiene) statistics, but no early-warning signal that fuses
-        case history with the environmental conditions that actually drive
-        transmission &mdash; rainfall, temperature, vegetation, surface water, and
-        population pressure. The operational question is simple: <em>which region
-        is most likely to cross an outbreak threshold next month?</em>
+        Cholera transmission in Cameroon is tightly coupled to seasonality,
+        hydrology, and WASH access. The Ministry of Health holds weekly case counts
+        and broad WASH (water, sanitation, hygiene) statistics, but no early-warning
+        signal fuses case history with the environmental drivers of transmission:
+        rainfall, temperature, vegetation, surface water, and population pressure.
+        The operational question is concrete. <em>Which region is most likely to
+        cross an outbreak threshold next month?</em>
       </p>
 
       <h3>The data pipeline</h3>
       <p>
-        I built a single Python pipeline (<code>env.py</code>) that pulls
-        per-region, per-month features from six independent remote sources via the
-        Google Earth Engine API and the OpenStreetMap Overpass API, then merges
-        them with the ministry's confirmed/suspected case file.
+        A single Python pipeline (<code>env.py</code>) pulls per-region, per-month
+        features from six independent remote sources via the Google Earth Engine
+        API and the OpenStreetMap Overpass API, then joins them against the
+        ministry's confirmed and suspected case line list to produce one tidy
+        region-month feature table.
       </p>
 
       <div class="datasources">
@@ -151,9 +150,9 @@
 
       <h3>Feature engineering</h3>
       <p>
-        Raw environmental readings are not directly informative; what predicts a
-        cholera spike is <em>how a region is changing</em> month over month. The
-        feature set encodes that:
+        Raw environmental levels are not what predicts a spike. <em>Rate of change
+        is.</em> The feature set encodes month-over-month dynamics, seasonal phase,
+        and plausible biological and infrastructural interactions:
       </p>
 
       <pre><code><span class="cmt"># Cyclical seasonality (preserves Dec&harr;Jan adjacency)</span>
@@ -166,7 +165,7 @@ df['Confirmed_lag1']   = df.groupby('region')['Confirmed'].shift(1)
 df['rainfall_mm_lag1'] = df.groupby('region')['rainfall_mm'].shift(1)
 df['ndvi_lag1']        = df.groupby('region')['ndvi'].shift(1)
 
-<span class="cmt"># Month-over-month deltas &mdash; rate of change matters more than level</span>
+<span class="cmt"># Month-over-month deltas - rate of change matters more than level</span>
 df['rainfall_diff'] = df['rainfall_mm'] - df['rainfall_mm_lag1']
 df['ndvi_diff']     = df['ndvi']        - df['ndvi_lag1']
 
@@ -182,10 +181,10 @@ df['outbreak']   = df['Confirmed'] &gt; threshold</code></pre>
       <p>
         A <code>RandomForestClassifier</code> (150 trees, max depth 6) trained on
         the engineered feature set with one-hot region encoding. The shallow depth
-        is deliberate: with 29 months of history across 10 regions, the dominant
-        risk is overfitting to a single seasonal cycle. Random Forest also gives
-        free, defensible feature-importance output &mdash; which matters when the
-        consumer is a ministry, not a leaderboard.
+        is deliberate. With 29 months of history across 10 regions, the dominant
+        failure mode is overfitting a single seasonal cycle. Random Forest also
+        produces defensible, out-of-the-box feature importances, which matters when
+        the consumer is a ministry rather than a leaderboard.
       </p>
 
       <pre><code>clf = RandomForestClassifier(n_estimators=150, max_depth=6, random_state=42)
@@ -199,10 +198,10 @@ print(f"ROC AUC:  {roc_auc_score(y_test, y_prob):.2f}")</code></pre>
       <h3>From model to monthly forecast</h3>
       <p>
         A second script (<code>predict.py</code>) re-fits on the full history,
-        ingests the latest month of environmental data, runs the same feature
-        pipeline, and emits a per-region outbreak probability with a 0.5 decision
-        line. The output is a single bar chart the ministry can hand to a
-        regional health officer.
+        ingests the latest month of environmental data, runs the identical feature
+        pipeline, and emits a per-region outbreak probability against a 0.5
+        decision threshold. The output is one bar chart a regional health officer
+        can read in seconds.
       </p>
 
       <div class="diagram">
@@ -213,16 +212,16 @@ print(f"ROC AUC:  {roc_auc_score(y_test, y_prob):.2f}")</code></pre>
           <div class="node moh">MoH cases</div>
         </div>
         <div class="arrow">&darr;</div>
-        <div class="node wide">env.py &mdash; per-region, per-month feature table</div>
+        <div class="node wide">env.py - per-region, per-month feature table</div>
         <div class="arrow">&darr;</div>
-        <div class="node wide">model_final.py &mdash; lag, seasonality, interactions, outbreak label</div>
+        <div class="node wide">model_final.py - lag, seasonality, interactions, outbreak label</div>
         <div class="arrow">&darr;</div>
-        <div class="node wide accent">predict.py &mdash; next-month outbreak probability per region</div>
+        <div class="node wide accent">predict.py - next-month outbreak probability per region</div>
       </div>
 
       <h3>What the ministry got</h3>
       <ul class="bullets">
-        <li>A re-runnable Python pipeline they own &mdash; not a one-shot deliverable.</li>
+        <li>A re-runnable Python pipeline they own, not a one-shot deliverable.</li>
         <li>A defensible feature-importance ranking explaining <em>why</em> a region scored high.</li>
         <li>A handover document and presentation translating the model into operational language for non-technical decision-makers.</li>
         <li>Foundational architecture for the broader Cameroon One Health Information System.</li>
@@ -230,8 +229,9 @@ print(f"ROC AUC:  {roc_auc_score(y_test, y_prob):.2f}")</code></pre>
 
       <p class="role-note">
         <strong>My role:</strong> sole technical lead on the modelling and data
-        pipeline. End-to-end ownership: data sourcing, GEE integration, feature
-        engineering, model selection and evaluation, ministry-facing handover.
+        pipeline, embedded in Cameroon for three months of field work. End-to-end
+        ownership across data sourcing, GEE integration, feature engineering,
+        model selection and evaluation, and ministry-facing handover.
       </p>
     </div>
   </div>
@@ -246,13 +246,14 @@ print(f"ROC AUC:  {roc_auc_score(y_test, y_prob):.2f}")</code></pre>
     </div>
     <div class="col-body">
       <p class="project-org">Avi Medical &middot; CDTM</p>
-      <h2>CENNA.ai &mdash; an AI-assisted lab-result communication system for primary care.</h2>
+      <h2>CENNA.ai - an AI-assisted lab-result communication system for primary care.</h2>
       <p class="project-summary">
         A two-sided clinical product for Avi Medical, a German primary-care chain.
-        Lab results land in a doctor-facing desktop app already enriched with a
-        GPT-4-generated summary, biomarker explanations, and recommended next
-        steps. The doctor edits and approves; the patient receives a clear,
-        validated explanation in a mobile app within minutes instead of days.
+        Lab results arrive in a doctor-facing desktop app pre-enriched with a
+        GPT-4 generated summary, per-biomarker explanations, and recommended next
+        steps. The doctor reviews, edits, and approves; the patient receives a
+        validated, plain-language explanation on mobile within minutes instead
+        of days.
       </p>
 
       <div class="stat-row">
@@ -277,22 +278,21 @@ print(f"ROC AUC:  {roc_auc_score(y_test, y_prob):.2f}")</code></pre>
       <h3>The problem</h3>
       <p>
         German primary-care doctors spend a disproportionate share of their day on
-        administrative work, and lab-result communication is one of the worst
-        offenders: results come back in clinical shorthand, the doctor has to
-        translate them for every patient individually, and the patient often waits
-        days for an explanation they could have had immediately. Patient
-        comprehension stays low and physician hours stay locked up in routine
-        explanation.
+        administrative load, and lab-result communication is one of the worst
+        offenders. Results return in clinical shorthand, the doctor translates
+        them per patient by hand, and the patient typically waits days for an
+        explanation that could be delivered immediately. Comprehension stays low
+        and physician hours stay locked up in routine triage.
       </p>
 
       <h3>Research that drove the design</h3>
       <p>
-        Before writing any code we ran a structured discovery: doctor interviews,
-        patient interviews, a quantitative doctor survey, an analysis of the most
-        common Reasons For Encounter (RFEs) across Avi's practices, and a
-        competitor / desk-research sweep. The output was a tight problem
-        definition: <em>compress the lab-result-to-patient loop without removing
-        the doctor from the safety path.</em>
+        Before any code, we ran structured discovery: doctor interviews, patient
+        interviews, a quantitative doctor survey, an analysis of the most common
+        Reasons For Encounter (RFEs) across Avi's practices, and a competitor and
+        desk-research sweep. The deliverable was a tight problem statement.
+        <em>Compress the lab-result-to-patient loop without removing the doctor
+        from the safety path.</em>
       </p>
 
       <h3>System architecture</h3>
@@ -302,23 +302,23 @@ print(f"ROC AUC:  {roc_auc_score(y_test, y_prob):.2f}")</code></pre>
           <div class="node">Lab system (raw results)</div>
         </div>
         <div class="arrow">&darr;</div>
-        <div class="node wide">Spring + Kotlin server &mdash; ingest, enrich, persist</div>
+        <div class="node wide">Spring + Kotlin server - ingest, enrich, persist</div>
         <div class="diagram-row">
           <div class="arrow inline">&rarr;</div>
-          <div class="node accent">GPT-4 &mdash; summary + biomarker explanation + recommendation</div>
+          <div class="node accent">GPT-4 - summary + biomarker explanation + recommendation</div>
           <div class="arrow inline">&larr;</div>
         </div>
         <div class="arrow">&darr;</div>
-        <div class="node wide">Flutter desktop app &mdash; doctor reviews, edits, approves</div>
+        <div class="node wide">Flutter desktop app - doctor reviews, edits, approves</div>
         <div class="arrow">&darr;</div>
-        <div class="node wide accent">Flutter mobile app &mdash; patient receives validated, plain-language result</div>
+        <div class="node wide accent">Flutter mobile app - patient receives validated, plain-language result</div>
       </div>
 
       <h3>Why this stack</h3>
       <ul class="bullets">
-        <li><strong>Spring + Kotlin server.</strong> Modern, type-safe JVM stack with first-class Spring tooling &mdash; the right choice for a system that will eventually live inside a regulated healthcare backend.</li>
-        <li><strong>Flutter on both ends.</strong> One codebase covers the doctor's browser-based desktop app and the patient's iOS + Android app. Critical for a small team shipping a two-sided product.</li>
-        <li><strong>GPT-4 behind a doctor-approval gate.</strong> The patient never sees model output the doctor hasn't signed off on. The AI accelerates the doctor; it does not replace clinical judgement.</li>
+        <li><strong>Spring + Kotlin server.</strong> Type-safe JVM stack with first-class Spring tooling, suited to a system that will eventually live inside a regulated healthcare backend.</li>
+        <li><strong>Flutter on both ends.</strong> One codebase serves the doctor's browser-based desktop app and the patient's iOS and Android app, which is decisive for a small team shipping a two-sided product.</li>
+        <li><strong>GPT-4 behind a doctor-approval gate.</strong> The patient never sees model output the doctor has not signed off on. The model accelerates the clinician; it does not replace clinical judgement.</li>
       </ul>
 
       <h3>Data model (excerpt)</h3>
@@ -351,11 +351,11 @@ print(f"ROC AUC:  {roc_auc_score(y_test, y_prob):.2f}")</code></pre>
       </ul>
 
       <p class="role-note">
-        <strong>My role:</strong> on a five-person CDTM team, I co-led the
-        problem-discovery research (doctor interviews, patient interviews, RFE data
-        analysis), contributed to the database design and system architecture, and
-        led the communication phase &mdash; technical documentation, product
-        presentation, and unit-economics model.
+        <strong>My role:</strong> on a five-person CDTM team I co-led problem
+        discovery (doctor interviews, patient interviews, RFE data analysis),
+        contributed to database design and system architecture, and led the
+        communication phase covering technical documentation, product
+        presentation, and the unit-economics model.
       </p>
     </div>
   </div>
@@ -427,11 +427,11 @@ print(f"ROC AUC:  {roc_auc_score(y_test, y_prob):.2f}")</code></pre>
       <h2>Let's talk.</h2>
       <p>
         I'm most interested in work where a public-health question and a real
-        engineering problem sit on top of each other &mdash; surveillance systems,
-        clinical AI tooling, ministry &amp; operator-facing decision support.
+        engineering problem stack on top of each other: surveillance systems,
+        clinical AI tooling, and ministry or operator-facing decision support.
       </p>
       <p class="contact-line">
-        <a class="cta" href="mailto:victoria.rentrop@googlemail.com">victoria.rentrop@googlemail.com</a>
+        <a class="cta" href="mailto:victoria.rentrop@cdtm.com">victoria.rentrop@cdtm.com</a>
       </p>
     </div>
   </div>
